@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceMaster Pro - Precifique com Inteligência</title>
+    <style>
+        /* Nova Paleta de Cores Moderna e Sofisticada */
+        :root {
+            --brand-primary: #0f172a; /* Slate 900 (Fundo do Header / Texto Principal) */
+            --brand-accent: #4f46e5;  /* Indigo 600 (Destaques e Elementos Ativos) */
+            --brand-accent-hover: #4338ca;
+            --success-emerald: #10b981; /* Emerald 500 (Preço e Sucesso) */
+            --success-hover: #059669;
+            --bg-main: #f8fafc; /* Slate 50 (Fundo do App) */
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b; /* Slate 500 */
+            --border-cool: #e2e8f0; /* Slate 200 */
+            --radius-lg: 12px;
+            --radius-md: 8px;
+            --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        /* Topbar - Agora com um tom de ardósia escuro ultra moderno */
+        .topbar {
+            background-color: var(--brand-primary);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .topbar .logo-icon {
+            background: linear-gradient(135deg, var(--brand-accent), #818cf8);
+            padding: 10px;
+            border-radius: var(--radius-md);
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .topbar h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .topbar p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Menu de Navegação - Clean com efeito de transição sutil */
+        .nav-tabs {
+            background: var(--bg-card);
+            display: flex;
+            padding: 0 40px;
+            border-bottom: 1px solid var(--border-cool);
+            gap: 32px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 18px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--brand-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--brand-accent);
+            border-bottom-color: var(--brand-accent);
+        }
+
+        /* Conteiner Principal */
+        .main-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        .app-section {
+            display: none;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .app-section.active {
+            display: block;
+        }
+
+        /* Dashboard */
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .welcome-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.75px;
+            color: var(--brand-primary);
+            margin-bottom: 12px;
+        }
+
+        .welcome-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Grid de Cards do Dashboard (Baseado na image_1e691f.png) */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-cool);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: var(--shadow-subtle);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .icon-blue { background: #e0f2fe; color: #0369a1; }
+        .icon-green { background: #d1fae5; color: #047857; }
+        .icon-purple { background: #f3e8ff; color: #6b21a8; }
+
+        .feature-card h3 { 
+            font-size: 18px; 
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: var(--brand-primary); 
+        }
+        
+        .feature-card p { 
+            color: var(--text-muted); 
+            font-size: 14px; 
+            line-height: 1.6; 
+            flex-grow: 1; 
+        }
+
+        /* Botões */
+        .btn-action {
+            background: var(--brand-primary);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .btn-action:hover { background: #1e293b; }
+        
+        .btn-accent { background: var(--brand-accent); }
+        .btn-accent:hover { background: var(--brand-accent-hover); }
+
+        /* Formulários Inteligentes */
+        .form-box {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-cool);
+            box-shadow: var(--shadow-subtle);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .form-box h2 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 24px;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .grid-2col { grid-template-columns: 1fr; gap: 16px; }
+        }
+
+        .input-group { margin-bottom: 8px; }
+        
+        label { 
+            display: block; 
+            font-weight: 600; 
+            margin-bottom: 8px; 
+            font-size: 13px; 
+            color: #475569;
+        }
+        
+        input, select { 
+            width: 100%; 
+            padding: 11px 14px; 
+            border: 1px solid var(--border-cool); 
+            border-radius: var(--radius-md); 
+            font-size: 14px;
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            background-color: var(--bg-card);
+            border-color: var(--brand-accent);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Painel de Resultados */
+        .resultado-container {
+            margin-top: 32px;
+            padding: 24px;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .resultado-container span {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #166534;
+        }
+
+        .resultado-container h3 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #15803d;
+            margin-top: 4px;
+        }
+
+        /* Tabelas Modernas */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-subtle);
+            border: 1px solid var(--border-cool);
+        }
+
+        .data-table th, .data-table td {
+            padding: 16px 24px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .data-table th { 
+            background: #f8fafc; 
+            font-weight: 600; 
+            color: #475569; 
+            border-bottom: 1px solid var(--border-cool);
+        }
+
+        .data-table td {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        /* Animações */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="logo-icon">🧮</div>
+        <div>
+            <h1>PriceMaster Pro</h1>
+            <p>Precifique com Inteligência</p>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="mudarAba('dashboard')">📊 Dashboard</button>
+        <button class="tab-btn" onclick="mudarAba('servicos')">💼 Serviços</button>
+        <button class="tab-btn" onclick="mudarAba('produtos')">📦 Produtos</button>
+        <button class="tab-btn" onclick="mudarAba('mercado')">📈 Mercado</button>
+        <button class="tab-btn" onclick="mudarAba('historico')">🕒 Histórico</button>
+    </div>
+
+    <div class="main-container">
+
+        <!-- ABA 1: DASHBOARD -->
+        <div id="dashboard" class="app-section active">
+            <div class="welcome-header">
+                <h2>Bem-vindo ao PriceMaster Pro</h2>
+                <p>Precifique seus serviços e produtos com precisão técnica e evite prejuízos por custos invisíveis.</p>
+            </div>
+            <div class="grid-cards">
+                <div class="feature-card">
+                    <div class="card-icon icon-blue">💼</div>
+                    <h3>Precificar Serviços</h3>
+                    <p>Calcule o valor da hora da sua mão de obra considerando todos os custos fixos e operacionais.</p>
+                    <button class="btn-action btn-accent" onclick="mudarAba('servicos')">Começar Cálculo →</button>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon icon-green">📦</div>
+                    <h3>Precificar Produtos</h3>
+                    <p>Defina o preço de venda ideal com markup focado em margem de lucro líquida garantida.</p>
+                    <button class="btn-action btn-accent" onclick="mudarAba('produtos')">Começar Cálculo →</button>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon icon-purple">📈</div>
+                    <h3>Inteligência de Mercado</h3>
+                    <p>Compare seus preços simulados com a mediana praticada no mercado regional atualizado.</p>
+                    <button class="btn-action" onclick="mudarAba('mercado')">Ver Dashboard →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 2: SERVIÇOS -->
+        <div id="servicos" class="app-section">
+            <div class="form-box">
+                <h2>Precificação de Serviços / Mão de Obra</h2>
+                <div class="grid-2col">
+                    <div class="input-group">
+                        <label>Custo das Despesas Fixas (Mês)</label>
+                        <input type="number" id="servCustoFixo" placeholder="Ex: 2000">
+                    </div>
+                    <div class="input-group">
+                        <label>Horas Disponíveis para Trabalho (Mês)</label>
+                        <input type="number" id="servHorasMes" placeholder="Ex: 160">
+                    </div>
+                </div>
+                <div class="grid-2col">
+                    <div class="input-group">
+                        <label>Margem de Lucro Desejada (%)</label>
+                        <input type="number" id="servMargem" placeholder="Ex: 30">
+                    </div>
+                    <div class="input-group">
+                        <label>Impostos/Taxas (%)</label>
+                        <input type="number" id="servImpostos" placeholder="Ex: 6">
+                    </div>
+                </div>
+                <button class="btn-action btn-accent" style="width: 100%;" onclick="calcularServico()">Calcular Valor da Hora</button>
+                
+                <div id="containerResultadoServico" class="resultado-container" style="display: none;">
+                    <span>Valor da Hora Ideal</span>
+                    <h3 id="resultadoServico">R$ 0,00</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 3: PRODUTOS -->
+        <div id="produtos" class="app-section">
+            <div class="form-box">
+                <h2>Precificação de Produtos Físicos</h2>
+                <div class="grid-2col">
+                    <div class="input-group">
+                        <label>Nome do Produto</label>
+                        <input type="text" id="prodNome" placeholder="Ex: Caneca Personalizada">
+                    </div>
+                    <div class="input-group">
+                        <label>Custo de Custo/Insumos (R$)</label>
+                        <input type="number" id="prodCustoCompra" placeholder="Ex: 15.00">
+                    </div>
+                </div>
+                <div class="grid-2col">
+                    <div class="input-group">
+                        <label>Margem de Lucro (%)</label>
+                        <input type="number" id="prodMargem" placeholder="Ex: 40">
+                    </div>
+                    <div class="input-group">
+                        <label>Impostos + Taxas de Cartão (%)</label>
+                        <input type="number" id="prodTaxas" placeholder="Ex: 10">
+                    </div>
+                </div>
+                <button class="btn-action btn-accent" style="width: 100%;" onclick="calcularProduto()">Calcular Preço de Venda e Salvar</button>
+                
+                <div id="containerResultadoProduto" class="resultado-container" style="display: none;">
+                    <span>Preço de Venda Sugerido</span>
+                    <h3 id="resultadoProduto">R$ 0,00</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 4: MERCADO -->
+        <div id="mercado" class="app-section">
+            <div class="form-box">
+                <h2>Inteligência de Mercado Regional</h2>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">Compare seu preço com a mediana do mercado regional para checar sua competitividade.</p>
+                <div class="input-group">
+                    <label>Selecione o Item para Comparação</label>
+                    <select id="mercadoItemSelect" onchange="compararMercado()">
+                        <option value="">-- Selecione um item calculado --</option>
+                    </select>
+                </div>
+                <div id="painelMercado" style="margin-top: 24px; display: none; padding: 24px; background: #f8fafc; border: 1px solid var(--border-cool); border-radius: var(--radius-md);">
+                    <p id="txtPrecoSeu" style="font-size: 14px; margin-bottom: 8px; color: var(--text-muted);"></p>
+                    <p id="txtPrecoMercado" style="font-size: 15px; margin-bottom: 16px; font-weight: 700; color: #2563eb;"></p>
+                    <hr style="border: 0; border-top: 1px solid var(--border-cool); margin-bottom: 16px;">
+                    <p id="txtStatusMercado" style="font-size: 15px; font-weight: 700;"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 5: HISTÓRICO -->
+        <div id="historico" class="app-section">
+            <h2 style="margin-bottom: 24px; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">Histórico de Itens Salvos</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nome / Tipo</th>
+                        <th>Custo Base</th>
+                        <th>Margem Aplicada</th>
+                        <th>Preço Final Calculado</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaHistoricoCorpo">
+                    <!-- Gerado dinamicamente via JS -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="master.js" defer></script>
+</body>
+</html>
